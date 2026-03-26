@@ -1,0 +1,58 @@
+User Manager
+    - role: manager : string
+    - username: string
+    - email: string
+    - password: string
+    - id 
+
+User Coder
+    - role: Coder : string
+    - username: string
+    - email: string
+    - password: string
+    - id 
+    - description :string
+    - score :number
+
+Challenge
+    - id: string
+    - manager id: string
+    - score: number
+    - Title :string
+    - category: 'graphs' || 'data structures' || 'math' || 'algoryhims' || 'strings' || 'databases' :string
+    - description: string
+    - level: 'easy' || 'medium' || 'hard'
+    - code {
+        - function_name: string
+        - code_text [
+            - language: 'py' || 'js' :string
+            - text: string
+        ]
+        - inputs [
+            {
+                - name: string
+                - type: string
+            }
+        ]
+    }
+    - tests [
+        {
+            - weight: number
+            - inputs: [
+                {
+                    - name: string
+                    - value: number
+                }
+            ]
+            - output: number
+        }
+    ]
+
+Submissions
+    - challenge_id: string
+    - coder_id: string
+    - lang: 'py' || 'js' :string
+    - code: string
+    - passed: boolean
+    - time: string
+    - score: number
