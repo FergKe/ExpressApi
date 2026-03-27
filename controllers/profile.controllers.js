@@ -102,7 +102,7 @@ export const updateProfile = async (req, res) => {
             return res.status(404).json({ message : "No id or body" });
         }
 
-        const updatedProfile = await updateUserProfile(id, body, req.user);
+        const updatedProfile = await updateUserProfile(id, body, req.file, req.user);
 
         if ( !updatedProfile ) {
             res.status(404).json({ message : "No updated profile" });

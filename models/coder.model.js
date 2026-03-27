@@ -6,6 +6,18 @@ const coderModel = new mongoose.Schema(
             type: String,
             required: true
         },
+        firstName: {
+            type: String
+        },
+        lastName: {
+            type: String
+        },
+        about: {
+            type: String
+        },
+        avatar: {
+            type: String
+        },
         email: {
             type: String,
             required: true,

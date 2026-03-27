@@ -11,6 +11,7 @@ import {
 import { signUpValidation } from "../validation/signUpValidation.js";
 import { loginValidation } from "../validation/loginValidation.js";
 import { authJwt, authorizationCoder, authorizationManager}  from "../middleware/authMiddleWare.js"
+import { uploadMiddleware } from "../middleware/upload.middleware.js";
 
 const router = Router()
 
@@ -21,7 +22,7 @@ router.post('/login/manager', loginValidation, loginManager);
 router.get('/coder/:id',authJwt, authorizationCoder, getProfile);
 router.get('/manager/:id', authJwt, authorizationManager ,getProfile);
 router.get('/verify', verify);
-router.put('/coder/:id', authJwt, authorizationCoder, updateProfile);
+router.put('/coder/:id', authJwt, authorizationCoder, uploadMiddleware.single('avatar'), updateProfile);
 router.put('/manager/:id', authJwt, authorizationManager, updateProfile);
 
 

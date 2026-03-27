@@ -3,6 +3,7 @@ import Manager from '../models/manager.model.js'
 import bcrypt from "bcrypt"
 import { sendVerificationEmail } from '../utils/emailer.js';
 import { signToken, verifyToken } from '../utils/jwt.js';
+import { uploadAvatarToSupabase } from '../utils/supabase.js';
 
 export const createCoder = async (user) => {
     const existingEmail = await Coder.findOne({ email: user.email })
@@ -145,13 +146,25 @@ export const getUserProfile = async (id, user) => {
     }
 };
 
-export const updateUserProfile = async (id, body, user) => {
+export const updateUserProfile = async (id, body, file, user) => {
     try {
+        let publicUrl = null;
+        if (file) {
+            publicUrl = await uploadAvatarToSupabase(file);
+        }
+
+        const allowedUpdates = {};
+        if (body.firstName) allowedUpdates.firstName = body.firstName;
+        if (body.lastName) allowedUpdates.lastName = body.lastName;
+        if (body.about) allowedUpdates.about = body.about;
+        if (publicUrl) allowedUpdates.avatar = publicUrl;
+
+        // Ensure we only update the fields requested in the requirements
         if ( user.role === "manager" ) {
-            const updatedManager = await Manager.updateOne({ _id: id }, body);
+            const updatedManager = await Manager.updateOne({ _id: id }, { $set: allowedUpdates });
             return updatedManager;
         } else {
-            const updatedCoder = await Coder.updateOne({ _id: id }, body);
+            const updatedCoder = await Coder.updateOne({ _id: id }, { $set: allowedUpdates });
             return updatedCoder;
         };
     } catch ( error ) {
